@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>LectureMate Online</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">LectureMate</div>
+    <div class="mic" aria-live="polite">
+      <span id="micDot" class="dot idle"></span>
+      <span id="micStatus">Stopped</span>
+    </div>
+    <div class="sub">
+      <span id="permState" class="small muted">Mic permission: checking...</span>
+      <span id="lastSaved" class="small muted"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- RECORD VIEW -->
+    <section id="view-record">
+      <div class="card">
+        <div class="row between">
+          <h2 id="lectureTitle" class="lec-heading">No lecture yet. Press Start.</h2>
+        </div>
+        <div class="row between small">
+          <span id="noteCount" class="muted"></span>
+          <span id="recIndicator" class="rec" hidden><span class="rec-dot"></span> REC</span>
+        </div>
+        <div class="row gap">
+          <label class="grow">Section
+            <select id="sectionSelect" disabled></select>
+          </label>
+          <button id="btnNewSection" class="ghost">+ Section</button>
+        </div>
+        <div class="live">
+          <div class="label">Hearing now (not saved until Note it)</div>
+          <div id="interim" class="interim" dir="auto"></div>
+          <div class="label">Waiting to be saved</div>
+          <div id="pending" class="pending" dir="auto"></div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="btnStart" class="primary">Start</button>
+        <button id="btnPause">Pause</button>
+        <button id="btnResume">Resume</button>
+        <button id="btnStop" class="danger">Stop</button>
+      </div>
+
+      <button id="btnNote" class="note-big" disabled>NOTE IT</button>
+      <p class="hint small">Say <b>"Note it"</b> or <b>"نوٹ کرو"</b> after a point. Everything the teacher said since the last command is saved.</p>
+
+      <div class="row gap">
+        <button id="btnExportTxt" class="ghost grow" disabled>Export TXT</button>
+        <button id="btnExportPdf" class="ghost grow" disabled>Export PDF</button>
+      </div>
+
+      <div id="notesList" class="notes"></div>
+    </section>
+
+    <!-- LECTURES VIEW -->
+    <section id="view-lectures" hidden>
+      <div class="row between">
+        <h2>Lecture history</h2>
+        <button id="btnNewLecture" class="primary">+ New lecture</button>
+      </div>
+      <ul id="lecList" class="lecs"></ul>
+    </section>
+
+    <!-- SETTINGS VIEW -->
+    <section id="view-settings" hidden>
+      <h2>Settings</h2>
+      <label>Recognition language
+        <select id="langSelect">
+          <option value="ur-PK">Urdu / Roman Urdu / mixed (ur-PK)</option>
+          <option value="en-US">English (en-US)</option>
+        </select>
+      </label>
+      <p class="small muted">Chrome recognizes one language at a time. Urdu mode also catches English technical words spoken in the lecture, but they may appear in Roman or Urdu script. Speech recognition needs internet.</p>
+      <div class="card">
+        <h3>Danger zone</h3>
+        <button id="btnClearAll" class="danger">Delete all lectures on this phone</button>
+      </div>
+      <div class="card small muted">
+        <b>Privacy:</b> lectures are stored only in this phone's Chrome storage. Nothing is uploaded by this app. Chrome's speech service sends the audio to Google to recognize it.
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs">
+    <button id="tab-record" class="active">Record</button>
+    <button id="tab-lectures">Lectures</button>
+    <button id="tab-settings">Settings</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <dialog id="editDlg">
+    <form method="dialog" onsubmit="return false">
+      <h3>Edit note</h3>
+      <textarea id="editText" rows="8" dir="auto"></textarea>
+      <div class="row gap">
+        <button id="editCancel" type="button" class="ghost grow">Cancel</button>
+        <button id="editSave" type="button" class="primary grow">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/core.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
